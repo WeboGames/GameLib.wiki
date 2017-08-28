@@ -1,3 +1,53 @@
 Welcome to the GameLib wiki!
 
 We hope to illustrate how to get started with using GameLib into your project. The main components of the library will be explained by way of examples.
+
+At the moment of writing GameLib provides some very basic functionality that hopefully and speed development / can be improved upon. The first three features provided are: text resource management, save file management and inventory management.
+
+## Text Resources
+
+The Resources namespace provides you with one main class: Serializable. By inheriting Serializable you can create your own resources classes to be loaded from disk. Serializable defines three basic public fields: id, name and description and a series of static functions to handle loading, copying and search.
+
+Resource descriptions are handled in the json format and parsed thanks to the JSON.Net library.
+
+An example of use could be weapon descriptions:
+
+    class Weapon : Serializable 
+    {
+        public float Damage;
+        public int ClipSize;
+        // Example of how to handle non serializable fields (i.e. such as Unity3D objects).
+        [NonSerialized]
+        public SomeComplexClass MyObject; 
+    }
+
+Extending Serializable allows you to use Serializable.LoadDescriptions to parse a string into a List<T> where T must inherit Serializable:
+
+    var jsonString = ...
+    var weapons = Serializable.LoadDescriptions<Weapon>(jsonString);
+
+The source of the json string can be of any type, such as a Unity3D TextAsset. Serializable.Clone allows you to perform a deep copy of any Serializable object you may have loaded:
+
+    var newObject = Serializable.Clone(weapons[3]);
+
+## Game State Persistence
+
+The Persistence namespace defines two main classes: Persistence and SaveFile. 
+
+### Save Files 
+
+SaveFile defines the save file location to be a folder called by default "Saves/" in the same directory as your executable, two kinds of save files: world save files and player save files and a file extension ".dat". The static function GetSavefileLocation (SetSavefileLocation) provides easy access to the currently configured directory.
+
+It's important to note however that the SaveFile class is completely optional and is intended only to facilitate consistent naming schemes.
+
+### Persistence
+
+Persistence defines the functions Save, Load and GetSaveFiles. 
+
+- void Save<T>(List<T>, string) requires that T have the attribute System.Serializable and a savefile name (can be generated using SaveFile). This function serializes the given list with the given name under the currently configured directory.
+- List<T> Load(string) has the same constraint: T must have the attribute System.Serializable. It loads the given file location into a list of type T.
+- List<SaveFiles> GetSaveFiles() currently supports only two patterns for save file names: "_world.dat" and "_player.dat". It will generate a list of savefiles found under the currently configured directory that match any of these patterns.
+
+## Inventory
+
+**_WIP_**
