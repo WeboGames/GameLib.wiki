@@ -36,7 +36,7 @@ The Persistence namespace defines two main classes: Persistence and SaveFile.
 
 ### Save Files 
 
-SaveFile defines the save file location to be a folder called by default "Saves/" in the same directory as your executable, two kinds of save files: world save files and player save files and a file extension ".dat". The static function GetSavefileLocation (SetSavefileLocation) provides easy access to the currently configured directory.
+SaveFile defines the save file location to be a folder called by default "Saves/" in the same directory as your executable, a file extension ".dat". The static function GetSavefileLocation (SetSavefileLocation) provides easy access to the currently configured directory. Likewise, the static functions GetSavefileExtension (SetSavefileExtension) allow for the modification of the used file extension.
 
 It's important to note however that the SaveFile class is completely optional and is intended only to facilitate consistent naming schemes.
 
@@ -48,6 +48,6 @@ Persistence defines the functions Save, Load and GetSaveFiles.
 - List<T> Load(string) has the same constraint: T must have the attribute System.Serializable. It loads the given file location into a list of type T.
 - List<SaveFiles> GetSaveFiles() currently supports only two patterns for save file names: "_world.dat" and "_player.dat". It will generate a list of savefiles found under the currently configured directory that match any of these patterns.
 
-## Inventory
+## Inventory (WIP)
 
-**_WIP_**
+The main goal of the Inventory namespace is to provide inventory functionality agnostic of your choice of engine.
