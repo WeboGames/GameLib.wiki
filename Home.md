@@ -53,6 +53,37 @@ Persistence defines the functions Save, Load and GetSaveFiles.
 - List\<T\> Load(string) has the same constraint: T must have the attribute System.Serializable. It loads the given file location into a list of type T.
 - List<SaveFiles> GetSaveFiles() currently supports only two patterns for save file names: "_world.dat" and "_player.dat". It will generate a list of savefiles found under the currently configured directory that match any of these patterns.
 
-## Inventory (WIP)
+## Inventory
 
 The main goal of the Inventory namespace is to provide inventory functionality regardless of your choice of engine. There are three main classes to keep into consideration: Item, ItemBundle and Inventory.
+
+### Item
+
+The Item class is a basic resource description containing the bare minimun information necessary to describe what a typical Item in a video game would look like. It defines properties such as price, rarity, ownership and weight among others. The main goal of this class is to contain information described in JSON resources and as such it inherits from Serializable.
+
+Among the properties in Item Stackable and MaxBundleSize might not be immediately self explanatory:
+- Stackable: whether this Item can be grouped into bundles in the inventory or if a single item occupies a single bundle.
+- MaxBundleSize: how many copies of a stackable item can be contained in a bundle.
+
+### Item Bundle
+
+A bundle represents a grouping of items in an inventory slot. It provides the functions necessary to add, pop and remove items from a bundle as well the possibility of merging bundles together or verifying if items can be added. In order to add items to a bundle the item / bundle to be added must:
+- Be of the same type of those already in the bundle.
+- Be stackable.
+- Not surpass the maximum number of items allowed in the bundle.
+
+### Inventory
+
+An inventory represents a list of item bundles with a series of constraints. An inventory object:
+- Has a limited number of available bundles.
+- Has a maximum allowed weight.
+
+It defines functions that allow to:
+- Add items to an inventory.
+- Remove items from an inventory.
+- Check the possibility of adding an item to an inventory.
+- Getting a specific item bundle from an inventory.
+- Removing items from a specific bundle.
+- etc.
+
+These three classes allow for the management of items regardless of UI components.
