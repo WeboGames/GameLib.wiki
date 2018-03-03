@@ -88,6 +88,8 @@ It defines functions that allow to:
 
 These three classes allow for the management of items regardless of UI components.
 
-### Crafting (v0.2)
+### Crafting (v0.0.4)
 
 The Blueprint class allows you to contain a list of ItemBundles and an ItemBundle representing the craftable item. With the methods Match(List<IItemBundle> ingredients) and Craft(List<IItemBundle> ingredients) you can verify and craft correspondingly against a given list of items.
+
+Additionally, the IInventory interface describes a method to query an inventory for all the IItemBundles in it for a given Item Id.
