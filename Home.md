@@ -88,8 +88,10 @@ It defines functions that allow to:
 
 These three classes allow for the management of items regardless of UI components.
 
-### Crafting (v0.0.4)
+### Crafting (v0.1.2)
 
-The Blueprint class allows you to contain a list of ItemBundles and an ItemBundle representing the craftable item. With the methods Match(List<IItemBundle> ingredients) and Craft(List<IItemBundle> ingredients) you can verify and craft correspondingly against a given list of items.
+The Blueprint class allows you to contain a list of Tuples<int, int> representing item ids and amount necessary and a single Tuple<int, int> representing the craftable item. With the methods Match(List<IItemBundle> ingredients) and Craft(List<IItemBundle> ingredients) you can verify and craft correspondingly against a given list of items. Furthermore signatures for List<Tuple<int, int>> are also supported.
 
-Additionally, the IInventory interface describes a method to query an inventory for all the IItemBundles in it for a given Item Id.
+### Currency (v0.1.2)
+
+The Wallet class allows for simple interaction with Items and ItemBundles when buying and selling them as well as checking current balance against a desired item / bundle.
